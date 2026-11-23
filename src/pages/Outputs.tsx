@@ -381,6 +381,36 @@ const Outputs = () => {
                 </Button>
               </div>
             </div>
+            <div className="p-6 bg-card rounded-xl border border-border flex flex-col sm:flex-row sm:items-start gap-4">
+              <div className="flex-1">
+                <div className="flex flex-wrap items-center gap-2 mb-3">
+                  <span className="px-3 py-1 bg-primary/10 text-primary rounded-full text-sm font-medium">
+                    Research Article
+                  </span>
+                  <span className="text-sm text-muted-foreground">2026</span>
+                </div>
+                <h3 className="text-lg font-display font-semibold text-foreground mb-2">
+                  Integrating Specialist Palliative Care into ICU workflows in India: a six-year theory-informed evaluation of the BLUE MAPLE program
+                </h3>
+                <p className="text-muted-foreground text-sm">
+                  Open-access article published in BMC Palliative Care on 24 August 2026. DOI: 10.1186/s12904-026-02295-7.
+                </p>
+              </div>
+              <div className="flex flex-col sm:flex-row gap-2 flex-shrink-0">
+                <Button variant="outline" size="sm" className="flex-shrink-0" asChild>
+                  <a href="/documents/s12904-026-02295-7.pdf" target="_blank" rel="noopener noreferrer">
+                    <Eye className="w-4 h-4 mr-2" />
+                    View
+                  </a>
+                </Button>
+                <Button variant="outline" size="sm" className="flex-shrink-0" asChild>
+                  <a href="/documents/s12904-026-02295-7.pdf" download>
+                    <Download className="w-4 h-4 mr-2" />
+                    Download
+                  </a>
+                </Button>
+              </div>
+            </div>
           </div>
         </div>
       </section>
