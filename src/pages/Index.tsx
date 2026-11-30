@@ -62,7 +62,7 @@ const Index = () => {
             </p>
             <div className="mt-8 flex flex-wrap gap-4 animate-slide-up animation-delay-200">
               <Button size="lg" variant="secondary" asChild>
-                <Link to="/about">
+                <Link to="/mathru/about">
                   Learn More
                   <ArrowRight className="ml-2 w-5 h-5" />
                 </Link>
@@ -73,7 +73,7 @@ const Index = () => {
                 className="border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10"
                 asChild
               >
-                <Link to="/outputs">View Outputs</Link>
+                <Link to="/mathru/outputs">View Outputs</Link>
               </Button>
             </div>
           </div>
@@ -129,7 +129,7 @@ const Index = () => {
                 tertiary care hospitals in India.
               </p>
               <Button className="mt-8" size="lg" asChild>
-                <Link to="/about">
+                <Link to="/mathru/about">
                   Read Full Background
                   <ArrowRight className="ml-2 w-5 h-5" />
                 </Link>
@@ -198,7 +198,7 @@ const Index = () => {
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-4">
             <Button size="lg" variant="secondary" asChild>
-              <Link to="/contact">
+              <Link to="/mathru/contact">
                 Contact Us
                 <ArrowRight className="ml-2 w-5 h-5" />
               </Link>
@@ -209,7 +209,7 @@ const Index = () => {
               className="border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10"
               asChild
             >
-              <Link to="/team">Meet Our Team</Link>
+              <Link to="/mathru/team">Meet Our Team</Link>
             </Button>
           </div>
         </div>

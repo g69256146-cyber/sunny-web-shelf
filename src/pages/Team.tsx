@@ -110,7 +110,7 @@ const Team = () => {
             research partnerships and opportunities.
           </p>
           <Button size="lg" variant="secondary" className="mt-8" asChild>
-            <Link to="/contact">
+            <Link to="/mathru/contact">
               Get in Touch
               <ArrowRight className="ml-2 w-5 h-5" />
             </Link>

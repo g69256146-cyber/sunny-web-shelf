@@ -1,64 +1,61 @@
 import { Link } from "react-router-dom";
 import { Mail, Phone, MapPin } from "lucide-react";
 
-const Footer = () => {
+type Project = "research" | "mathru" | "acp";
+
+const Footer = ({ project }: { project: Project }) => {
+  const brand = project === "research" ? "Research Projects" : project === "acp" ? "Advance Care Planning (ACP)" : "MATHRU";
+  const homePath = project === "research" ? "/" : project === "acp" ? "/acp" : "/mathru";
+  const lead = project === "acp" ? "Dr Anuja Damani" : project === "mathru" ? "Dr. Naveen Salins" : "MATHRU and ACP research teams";
+
   return (
     <footer className="bg-foreground text-primary-foreground">
       <div className="container mx-auto container-padding section-padding">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
           {/* Brand */}
           <div className="space-y-4">
-            <Link to="/" className="flex items-center gap-3">
+            <Link to={homePath} className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-lg bg-primary flex items-center justify-center">
                 <span className="text-primary-foreground font-display font-bold text-lg">M</span>
               </div>
               <div className="flex flex-col">
-                <span className="font-display font-semibold text-xl">MATHRU</span>
+                <span className="font-display font-semibold text-xl">{brand}</span>
                 <span className="text-xs text-primary-foreground/70">
-                  ICU Palliative Care Research
+                  Department of Palliative Medicine and Supportive Care
                 </span>
               </div>
             </Link>
             <p className="text-primary-foreground/70 text-sm leading-relaxed">
-              A clinical research initiative by the Department of Palliative Medicine 
-              and Supportive Care, Kasturba Medical College, Manipal.
+              Research projects from the Department of Palliative Medicine and Supportive Care, Kasturba Medical College, Manipal.
             </p>
           </div>
 
           {/* Quick Links */}
           <div>
-            <h4 className="font-display font-semibold text-lg mb-4">Quick Links</h4>
+            <h4 className="font-display font-semibold text-lg mb-4">Research Projects</h4>
             <ul className="space-y-3">
               <li>
                 <Link
-                  to="/about"
+                  to="/"
                   className="text-primary-foreground/70 hover:text-primary-foreground transition-colors"
                 >
-                  About the Study
+                  All Projects
                 </Link>
               </li>
               <li>
                 <Link
-                  to="/outputs"
+                  to="/mathru"
                   className="text-primary-foreground/70 hover:text-primary-foreground transition-colors"
                 >
-                  Research Outputs
+                  MATHRU ICU Palliative Care
                 </Link>
               </li>
               <li>
                 <Link
-                  to="/team"
+                  to="/acp"
                   className="text-primary-foreground/70 hover:text-primary-foreground transition-colors"
                 >
-                  Research Team
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/contact"
-                  className="text-primary-foreground/70 hover:text-primary-foreground transition-colors"
-                >
-                  Contact
+                  Advance Care Planning (ACP)
                 </Link>
               </li>
             </ul>
@@ -111,9 +108,7 @@ const Footer = () => {
               <br />
               Manipal Academy of Higher Education (MAHE)
             </p>
-            <p className="text-primary-foreground/50 text-xs">
-              Principal Investigator: Dr. Naveen Salins
-            </p>
+            <p className="text-primary-foreground/50 text-xs">Project lead: {lead}</p>
           </div>
         </div>
 

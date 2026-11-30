@@ -462,7 +462,7 @@ const Outputs = () => {
             please contact our research team.
           </p>
           <Button size="lg" variant="secondary" className="mt-8" asChild>
-            <Link to="/contact">
+            <Link to="/mathru/contact">
               Contact Research Team
               <ArrowRight className="ml-2 w-5 h-5" />
             </Link>

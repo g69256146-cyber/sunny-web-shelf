@@ -235,7 +235,7 @@ const About = () => {
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-4">
             <Button size="lg" variant="secondary" asChild>
-              <Link to="/outputs">
+              <Link to="/mathru/outputs">
                 View Outputs
                 <ArrowRight className="ml-2 w-5 h-5" />
               </Link>
@@ -246,7 +246,7 @@ const About = () => {
               className="border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10"
               asChild
             >
-              <Link to="/team">Meet the Team</Link>
+              <Link to="/mathru/team">Meet the Team</Link>
             </Button>
           </div>
         </div>
