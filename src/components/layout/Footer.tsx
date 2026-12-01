@@ -16,7 +16,9 @@ const Footer = ({ project }: { project: Project }) => {
           <div className="space-y-4">
             <Link to={homePath} className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-lg bg-primary flex items-center justify-center">
-                <span className="text-primary-foreground font-display font-bold text-lg">M</span>
+                <span className="text-primary-foreground font-display font-bold text-lg">
+                  {project === "research" ? "R" : project === "acp" ? "A" : "M"}
+                </span>
               </div>
               <div className="flex flex-col">
                 <span className="font-display font-semibold text-xl">{brand}</span>
@@ -124,7 +126,7 @@ const Footer = ({ project }: { project: Project }) => {
           </div>
 
           <div className="flex flex-col sm:flex-row justify-between items-center gap-4 text-primary-foreground/50 text-sm">
-            <p>© {new Date().getFullYear()} MATHRU Research Project. All rights reserved.</p>
+            <p>© {new Date().getFullYear()} Research Projects. All rights reserved.</p>
             <p>Manipal Academy of Higher Education (MAHE)</p>
           </div>
         </div>

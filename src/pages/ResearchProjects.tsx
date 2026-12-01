@@ -43,7 +43,7 @@ const ResearchProjects = () => (
       </div>
     </section>
 
-    <section className="section-padding">
+    <section id="projects" className="section-padding">
       <div className="container mx-auto container-padding">
         <div className="grid gap-6 lg:grid-cols-2">
           {projects.map((project) => (

@@ -1,15 +1,14 @@
+import type { ReactNode } from "react";
 import {
   ArrowRight,
   BookOpen,
   Building2,
   CheckCircle2,
-  ClipboardCheck,
   FileText,
   HeartHandshake,
   Image,
   Mail,
   MapPin,
-  MessageCircle,
   Microscope,
   Users,
 } from "lucide-react";
@@ -85,7 +84,7 @@ const CardGridSection = ({
 }: {
   id: string;
   title: string;
-  children: React.ReactNode;
+  children: ReactNode;
   muted?: boolean;
 }) => (
   <section id={id} className={`section-padding scroll-mt-20 ${muted ? "bg-muted" : ""}`}>
