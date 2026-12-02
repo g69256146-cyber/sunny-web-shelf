@@ -6,7 +6,6 @@ import {
   CheckCircle2,
   FileText,
   HeartHandshake,
-  Image,
   Mail,
   MapPin,
   Microscope,
@@ -73,8 +72,6 @@ const institutions = [
   "Sri Aurobindo Institute of Medical Sciences, Indore",
   "Mahamana Pandit Madan Mohan Malaviya Cancer Centre, Varanasi",
 ];
-
-const galleryGroups = ["ACP Project Team", "Project Activities", "Collaborating Institutions"];
 
 const CardGridSection = ({
   id,
@@ -255,22 +252,6 @@ const ACP = () => (
               <p className="mb-2 text-sm font-semibold text-secondary">Site {index + 1}</p>
               <h3 className="font-display font-semibold leading-relaxed text-foreground">{institution}</h3>
             </div>
-          </article>
-        ))}
-      </div>
-    </CardGridSection>
-
-    <CardGridSection id="gallery" title="Photo Gallery">
-      <div className="grid gap-5 md:grid-cols-3">
-        {galleryGroups.map((group) => (
-          <article key={group} className="overflow-hidden border border-border bg-card">
-            <div className="flex aspect-[4/3] items-center justify-center bg-muted text-muted-foreground">
-              <div className="text-center">
-                <Image className="mx-auto h-10 w-10" aria-hidden="true" />
-                <p className="mt-3 text-sm font-medium">Images will be added later</p>
-              </div>
-            </div>
-            <h3 className="p-4 font-display font-semibold text-foreground">{group}</h3>
           </article>
         ))}
       </div>
