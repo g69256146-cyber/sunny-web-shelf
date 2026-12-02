@@ -1,5 +1,5 @@
-- [ ] Add a Research Projects landing page with MATHRU and ACP entry points.
-- [ ] Move existing MATHRU pages under `/mathru` and preserve old page URLs with redirects.
-- [ ] Add the ACP project page, team, objectives, institution, gallery, publication, resource, and contact sections.
-- [ ] Update shared navigation, project-return links, metadata, and sitemap for the portal structure.
-- [ ] Verify desktop/mobile navigation and the ACP content in the running preview.
+- [x] Add a Research Projects landing page with MATHRU and ACP entry points.
+- [x] Move existing MATHRU pages under `/mathru` and preserve old page URLs with redirects.
+- [x] Add the ACP project page, team, objectives, institution, gallery, publication, resource, and contact sections.
+- [x] Update shared navigation, project-return links, metadata, and sitemap for the portal structure.
+- [x] Verify desktop/mobile navigation and the ACP content in the running preview.
