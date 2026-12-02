@@ -1,11 +1,11 @@
-import { useState } from "react";
+import { useEffect, useState, type MouseEvent } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 type Project = "research" | "mathru" | "acp";
 
-const navigation: Record<Project, { label: string; path: string }[]> = {
+const navigation: Record<Project, { label: string; path: string; sectionId?: string }[]> = {
   research: [{ label: "Projects", path: "/" }],
   mathru: [
     { label: "Home", path: "/mathru" },
@@ -15,21 +15,82 @@ const navigation: Record<Project, { label: string; path: string }[]> = {
     { label: "Contact", path: "/mathru/contact" },
   ],
   acp: [
-    { label: "Overview", path: "/acp#about" },
-    { label: "Objectives", path: "/acp#objectives" },
-    { label: "Team", path: "/acp#team" },
-    { label: "Institutions", path: "/acp#institutions" },
-    { label: "Contact", path: "/acp#contact" },
+    { label: "Overview", path: "/acp#about", sectionId: "about" },
+    { label: "Objectives", path: "/acp#objectives", sectionId: "objectives" },
+    { label: "Team", path: "/acp#team", sectionId: "team" },
+    { label: "Institutions", path: "/acp#institutions", sectionId: "institutions" },
+    { label: "Publications", path: "/acp#publications", sectionId: "publications" },
+    { label: "Contact", path: "/acp#contact", sectionId: "contact" },
   ],
 };
 
 const Header = ({ project }: { project: Project }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const location = useLocation();
+  const [activeSection, setActiveSection] = useState(() => location.hash.slice(1) || "about");
   const navItems = navigation[project];
   const homePath = project === "research" ? "/" : project === "acp" ? "/acp" : "/mathru";
   const brand = project === "research" ? "Research Projects" : project === "acp" ? "Advance Care Planning" : "MATHRU";
   const subBrand = project === "research" ? "Palliative Medicine & Supportive Care" : project === "acp" ? "ACP Research Project" : "ICU Palliative Care Research";
+
+  useEffect(() => {
+    if (project !== "acp") return;
+
+    const sectionIds = navigation.acp.flatMap((item) => item.sectionId ? [item.sectionId] : []);
+    let frame = 0;
+
+    const updateActiveSection = () => {
+      const activationLine = window.innerWidth >= 1024 ? 88 : 72;
+      let nextSection = sectionIds[0] ?? "about";
+
+      sectionIds.forEach((sectionId) => {
+        const section = document.getElementById(sectionId);
+        if (section && section.getBoundingClientRect().top <= activationLine) {
+          nextSection = sectionId;
+        }
+      });
+
+      const documentElement = document.documentElement;
+      if (window.scrollY + window.innerHeight >= documentElement.scrollHeight - 4) {
+        nextSection = sectionIds[sectionIds.length - 1] ?? nextSection;
+      }
+
+      setActiveSection((current) => current === nextSection ? current : nextSection);
+    };
+
+    const scheduleActiveSectionUpdate = () => {
+      window.cancelAnimationFrame(frame);
+      frame = window.requestAnimationFrame(updateActiveSection);
+    };
+
+    updateActiveSection();
+    window.addEventListener("scroll", scheduleActiveSectionUpdate, { passive: true });
+    window.addEventListener("resize", scheduleActiveSectionUpdate);
+
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", scheduleActiveSectionUpdate);
+      window.removeEventListener("resize", scheduleActiveSectionUpdate);
+    };
+  }, [location.pathname, project]);
+
+  const handleNavigationClick = (event: MouseEvent<HTMLAnchorElement>, item: (typeof navItems)[number]) => {
+    if (project !== "acp" || !item.sectionId) return;
+
+    event.preventDefault();
+    setActiveSection(item.sectionId);
+    setMobileMenuOpen(false);
+
+    if (`${window.location.pathname}${window.location.hash}` !== item.path) {
+      window.history.pushState(null, "", item.path);
+    }
+
+    const section = document.getElementById(item.sectionId);
+    if (!section) return;
+
+    const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+    window.requestAnimationFrame(() => section.scrollIntoView({ behavior, block: "start" }));
+  };
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 glass">
@@ -58,7 +119,9 @@ const Header = ({ project }: { project: Project }) => {
               <Link
                 key={item.path}
                 to={item.path}
-                className={`nav-link ${location.pathname === item.path ? "active" : ""}`}
+                className={`nav-link ${project === "acp" ? activeSection === item.sectionId : location.pathname === item.path ? "active" : ""}`}
+                aria-current={(project === "acp" ? activeSection === item.sectionId : location.pathname === item.path) ? "location" : undefined}
+                onClick={(event) => handleNavigationClick(event, item)}
               >
                 {item.label}
               </Link>
@@ -99,11 +162,15 @@ const Header = ({ project }: { project: Project }) => {
                   key={item.path}
                   to={item.path}
                   className={`py-2 text-lg ${
-                    location.pathname === item.path
-                      ? "text-foreground font-medium"
+                    (project === "acp" ? activeSection === item.sectionId : location.pathname === item.path)
+                      ? "text-primary font-semibold"
                       : "text-muted-foreground"
                   }`}
-                  onClick={() => setMobileMenuOpen(false)}
+                  aria-current={(project === "acp" ? activeSection === item.sectionId : location.pathname === item.path) ? "location" : undefined}
+                  onClick={(event) => {
+                    handleNavigationClick(event, item);
+                    setMobileMenuOpen(false);
+                  }}
                 >
                   {item.label}
                 </Link>

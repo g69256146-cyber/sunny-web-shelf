@@ -84,7 +84,7 @@ const CardGridSection = ({
   children: ReactNode;
   muted?: boolean;
 }) => (
-  <section id={id} className={`section-padding scroll-mt-20 ${muted ? "bg-muted" : ""}`}>
+  <section id={id} className={`section-padding scroll-mt-20 lg:scroll-mt-24 ${muted ? "bg-muted" : ""}`}>
     <div className="container mx-auto container-padding">
       <div className="mb-10 max-w-3xl">
         <h2 className="text-3xl font-display font-bold text-foreground md:text-4xl">{title}</h2>
