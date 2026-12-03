@@ -40,7 +40,7 @@ const Header = ({ project }: { project: Project }) => {
     let frame = 0;
 
     const updateActiveSection = () => {
-      const activationLine = window.innerWidth >= 1024 ? 88 : 72;
+      const activationLine = window.innerWidth >= 1024 ? 104 : 88;
       let nextSection = sectionIds[0] ?? "about";
 
       sectionIds.forEach((sectionId) => {
@@ -119,7 +119,7 @@ const Header = ({ project }: { project: Project }) => {
               <Link
                 key={item.path}
                 to={item.path}
-                className={`nav-link ${project === "acp" ? activeSection === item.sectionId : location.pathname === item.path ? "active" : ""}`}
+                className={`nav-link ${(project === "acp" ? activeSection === item.sectionId : location.pathname === item.path) ? "active" : ""}`}
                 aria-current={(project === "acp" ? activeSection === item.sectionId : location.pathname === item.path) ? "location" : undefined}
                 onClick={(event) => handleNavigationClick(event, item)}
               >
@@ -163,7 +163,7 @@ const Header = ({ project }: { project: Project }) => {
                   to={item.path}
                   className={`py-2 text-lg ${
                     (project === "acp" ? activeSection === item.sectionId : location.pathname === item.path)
-                      ? "text-primary font-semibold"
+                      ? project === "acp" ? "text-primary font-semibold" : "text-foreground font-medium"
                       : "text-muted-foreground"
                   }`}
                   aria-current={(project === "acp" ? activeSection === item.sectionId : location.pathname === item.path) ? "location" : undefined}
