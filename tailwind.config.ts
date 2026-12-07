@@ -43,6 +43,10 @@ export default {
           DEFAULT: "hsl(var(--accent))",
           foreground: "hsl(var(--accent-foreground))",
         },
+        "research-teal": "hsl(var(--research-teal))",
+        "research-blue": "hsl(var(--research-blue))",
+        "research-warm": "hsl(var(--research-warm))",
+        "research-surface": "hsl(var(--research-surface))",
         popover: {
           DEFAULT: "hsl(var(--popover))",
           foreground: "hsl(var(--popover-foreground))",

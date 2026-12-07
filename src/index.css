@@ -28,6 +28,11 @@
     --accent: 35 90% 55%;
     --accent-foreground: 220 30% 15%;
 
+    --research-teal: 171 43% 34%;
+    --research-blue: 207 55% 34%;
+    --research-warm: 30 76% 38%;
+    --research-surface: 173 31% 95%;
+
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
 
@@ -76,6 +81,11 @@
 
     --accent: 35 90% 55%;
     --accent-foreground: 220 30% 10%;
+
+    --research-teal: 170 44% 68%;
+    --research-blue: 207 58% 72%;
+    --research-warm: 35 80% 68%;
+    --research-surface: 210 24% 13%;
 
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 210 40% 98%;
@@ -155,6 +165,34 @@
     backdrop-filter: blur(12px);
   }
 
+  .research-hero {
+    isolation: isolate;
+    overflow: hidden;
+    background: hsl(var(--research-surface));
+    padding-bottom: 1rem;
+  }
+
+  .research-hero::after {
+    position: absolute;
+    z-index: 0;
+    right: -5%;
+    bottom: -2rem;
+    left: -5%;
+    height: 4rem;
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+    background: hsl(var(--background));
+    content: "";
+  }
+
+  .research-photo-frame {
+    max-width: 40rem;
+    padding: 0.5rem;
+    border: 1px solid hsl(var(--research-teal) / 0.2);
+    border-radius: 1rem;
+    background: hsl(var(--card));
+    box-shadow: var(--card-shadow-hover);
+  }
+
   .nav-link {
     @apply relative text-muted-foreground hover:text-foreground transition-colors duration-200;
   }
@@ -171,6 +209,10 @@
 
   .nav-link.active {
     @apply text-foreground font-medium;
+  }
+
+  .card-hover:hover {
+    border-color: hsl(var(--research-teal) / 0.4);
   }
 }
 

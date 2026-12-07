@@ -3,3 +3,4 @@
 - [x] Add the ACP project page, team, objectives, institution, gallery, publication, resource, and contact sections.
 - [x] Update shared navigation, project-return links, metadata, and sitemap for the portal structure.
 - [x] Verify desktop/mobile navigation and the ACP content in the running preview.
+- [ ] Refresh Research Projects home with the department group photo, compact split hero, and redesigned project cards.
